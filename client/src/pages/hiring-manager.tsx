@@ -40,7 +40,7 @@ export default function HiringManager() {
                   Live Demo
                 </Button>
               </a>
-              <a href="https://github.com/Amir-Fadelelsaid/CyberSecurityLab" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/Amir-Fadelelsaid/CyberCloudSecurityLab" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" className="gap-2" data-testid="link-github">
                   <Github className="w-4 h-4" />
                   View Source Code
@@ -466,7 +466,7 @@ export default function HiringManager() {
                 cloudshieldlab.com
               </a>
               <span className="text-muted-foreground">|</span>
-              <a href="https://github.com/Amir-Fadelelsaid/CyberSecurityLab" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">
+              <a href="https://github.com/Amir-Fadelelsaid/CyberCloudSecurityLab" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline text-sm">
                 GitHub Repository
               </a>
             </div>

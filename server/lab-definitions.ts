@@ -1,4 +1,4 @@
-// Lab Definitions for CloudShieldLab - 57 Labs (5 categories)
+// CloudShieldLab scenarios grouped by category and challenge mode.
 // Difficulty Levels:
 // - Beginner: 3-4 steps, single resource, quick fix
 // - Intermediate: 5-7 steps, multiple phases, verification required
@@ -34,7 +34,7 @@ export interface LabDefinition {
   successMessage?: string;
 }
 
-// ============= STORAGE SECURITY LABS (11) =============
+// ============= STORAGE SECURITY LABS =============
 export const storageSecurityLabs: LabDefinition[] = [
   // BEGINNER LABS (3-4 steps, quick fixes)
   {
@@ -277,7 +277,7 @@ export const storageSecurityLabs: LabDefinition[] = [
   }
 ];
 
-// ============= NETWORK SECURITY LABS (11) =============
+// ============= NETWORK SECURITY LABS =============
 export const networkSecurityLabs: LabDefinition[] = [
   // BEGINNER LABS
   {
@@ -637,7 +637,7 @@ export const networkSecurityLabs: LabDefinition[] = [
   }
 ];
 
-// ============= SOC OPERATIONS LABS (10) =============
+// ============= SOC OPERATIONS LABS =============
 export const socOperationsLabs: LabDefinition[] = [
   // BEGINNER LABS
   {
@@ -1150,7 +1150,7 @@ export const challengeLabs: LabDefinition[] = [
   }
 ];
 
-// ============= SOC ENGINEER LABS (12) =============
+// ============= SOC ENGINEER LABS =============
 export const socEngineerLabs: LabDefinition[] = [
   // BEGINNER LABS (4)
   {
@@ -1406,7 +1406,7 @@ export const socEngineerLabs: LabDefinition[] = [
   }
 ];
 
-// ============= CLOUD SECURITY ANALYST LABS (12) =============
+// ============= CLOUD SECURITY ANALYST LABS =============
 // Operational security analyst focus: monitoring, detection, investigation, response
 // Work with EXISTING environments - not designing infrastructure
 // SIEM-based workflows, alert triage, log correlation
@@ -1797,7 +1797,7 @@ export const cloudSecurityAnalystLabs: LabDefinition[] = [
   }
 ];
 
-// ============= IAM SECURITY LABS (12) =============
+// ============= IAM SECURITY LABS =============
 export const iamSecurityLabs: LabDefinition[] = [
   // BEGINNER LABS (4)
   {
@@ -2180,7 +2180,7 @@ export const iamSecurityLabs: LabDefinition[] = [
   }
 ];
 
-// ============= CLOUD SECURITY ENGINEER LABS (12) =============
+// ============= CLOUD SECURITY ENGINEER LABS =============
 // Production-style labs with proper architecture: VPCs, subnets, routing, compute, load balancers
 // IAM with least-privilege, MFA, service identities, privilege escalation detection
 // Network security: security groups, firewall rules, flow logs, admin access restriction

@@ -7,7 +7,7 @@ async function syncReadmeToGithub() {
     
     const octokit = await getUncachableGitHubClient();
     const owner = "Amir-Fadelelsaid";
-    const repo = "CyberSecurityLab";
+    const repo = "CyberCloudSecurityLab";
     const path = "README.md";
     
     const readmeContent = fs.readFileSync("README.md", "utf-8");
@@ -22,7 +22,7 @@ async function syncReadmeToGithub() {
       owner,
       repo,
       path,
-      message: "Update README with live leaderboard feature and latest stats",
+      message: "Sync CloudShieldLab documentation",
       content: Buffer.from(readmeContent).toString("base64"),
       sha: currentFile.sha
     });

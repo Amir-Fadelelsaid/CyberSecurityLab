@@ -77,7 +77,7 @@ export default function Landing() {
                 START TRAINING
               </motion.button>
             </a>
-            <a href="https://github.com/Amir-Fadelelsaid/CyberSecurityLab" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/Amir-Fadelelsaid/CyberCloudSecurityLab" target="_blank" rel="noopener noreferrer">
               <motion.button 
                 className="px-8 py-4 rounded-xl bg-white/10 border border-white/20 text-white font-mono font-medium flex items-center gap-2 transition-all hover:bg-white/15"
                 whileHover={{ scale: 1.03 }}
