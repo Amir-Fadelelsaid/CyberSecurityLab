@@ -60,3 +60,7 @@ The check script runs TypeScript. For an interactive session, configure [Replit 
 [Hiring manager view source](client/src/pages/hiring-manager.tsx) · [Report an issue](https://github.com/Amir-Fadelelsaid/CyberCloudSecurityLab/issues) · [Amir Fadelelsaid](https://github.com/Amir-Fadelelsaid)
 
 The [package metadata](package.json) lists the MIT license.
+
+## Continuous integration
+
+[Build validation history](https://github.com/Amir-Fadelelsaid/CyberCloudSecurityLab/actions/workflows/build-validation.yml) records clean dependency installation, TypeScript checking and production bundling on Node.js 22. These checks do not deploy the application, connect to the production database, or establish that every lab scenario works. The manual verification steps above remain necessary for runtime behavior.
