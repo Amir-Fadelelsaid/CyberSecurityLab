@@ -3,7 +3,7 @@ on:
   push:
     branches: [security/dependency-remediation]
 permissions:
-  contents: read
+  contents: write
 jobs:
   remediation:
     runs-on: ubuntu-latest
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
@@ -35,3 +35,14 @@ jobs:
             package.json
             package-lock.json
             dependency-audit.json
+      - name: Persist validated compatible updates
+        if: success()
+        run: |
+          test "$GITHUB_REF" = "refs/heads/security/dependency-remediation"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply validated compatible dependency security updates"
+            git push origin HEAD:security/dependency-remediation
+          fi
