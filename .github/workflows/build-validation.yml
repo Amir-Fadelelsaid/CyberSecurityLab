@@ -21,7 +21,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Dependency security report
-        run: npm audit --json > dependency-audit.json
+        run: |
+          npm audit --json > dependency-audit.json || true
+          node -e 'const a=require("./dependency-audit.json"); if (!a.vulnerabilities) throw Error("Audit report unavailable"); for(const [name,v] of Object.entries(a.vulnerabilities)) console.log(JSON.stringify({name,severity:v.severity,direct:v.isDirect,range:v.range,fix:v.fixAvailable}));'
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
