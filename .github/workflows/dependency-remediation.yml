@@ -1,0 +1,22 @@
+name: Verify remediated dependencies
+on:
+  push:
+    branches: [security/dependency-remediation]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npx --no-install tsx --test tests/lab-catalog.test.ts
+      - run: npm run check
+      - run: npm run build
