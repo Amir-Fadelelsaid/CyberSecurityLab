@@ -20,5 +20,13 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Dependency security report
+        run: npm audit --json > dependency-audit.json
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: dependency-audit.json
+      - run: npx --no-install tsx --test tests/lab-catalog.test.ts
       - run: npm run check
       - run: npm run build
