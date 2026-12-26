@@ -1,52 +1,22 @@
-name: Test compatible dependency remediation
+name: Verify remediated dependencies
 on:
   push:
     branches: [security/dependency-remediation]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  remediation:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Apply compatible fixes only
-        run: npm audit fix || true
-      - name: Test explicit remaining dependency upgrades
-        run: |
-          npm install --save-exact drizzle-orm@0.45.4 drizzle-zod@0.8.3 zod@4.6.7 zod-validation-error@5.0.1
-          npm install --save-dev --save-exact @tailwindcss/typography@0.5.4
-      - name: Report remaining findings
-        run: |
-          npm audit --json > dependency-audit.json || true
-          node -e 'const a=require("./dependency-audit.json"); if(!a.metadata) throw Error("Audit unavailable"); console.log(a.metadata.vulnerabilities); for(const [name,v] of Object.entries(a.vulnerabilities)) console.log(JSON.stringify({name,severity:v.severity,fix:v.fixAvailable}));'
-      - run: npm ci
+      - run: npm audit --audit-level=high
       - run: npx --no-install tsx --test tests/lab-catalog.test.ts
       - run: npm run check
       - run: npm run build
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: candidate-dependencies
-          path: |
-            package.json
-            package-lock.json
-            dependency-audit.json
-      - name: Persist validated dependency updates
-        if: success()
-        run: |
-          test "$GITHUB_REF" = "refs/heads/security/dependency-remediation"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Apply validated remaining dependency security updates"
-            git push origin HEAD:security/dependency-remediation
-          fi
