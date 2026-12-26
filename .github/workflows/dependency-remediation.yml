@@ -19,6 +19,10 @@ jobs:
       - run: npm ci
       - name: Apply compatible fixes only
         run: npm audit fix || true
+      - name: Test explicit remaining dependency upgrades
+        run: |
+          npm install --save-exact drizzle-orm@0.45.4 drizzle-zod@0.8.3 zod@4.6.7 zod-validation-error@5.0.1
+          npm install --save-dev --save-exact @tailwindcss/typography@0.5.4
       - name: Report remaining findings
         run: |
           npm audit --json > dependency-audit.json || true
@@ -35,7 +39,7 @@ jobs:
             package.json
             package-lock.json
             dependency-audit.json
-      - name: Persist validated compatible updates
+      - name: Persist validated dependency updates
         if: success()
         run: |
           test "$GITHUB_REF" = "refs/heads/security/dependency-remediation"
@@ -43,6 +47,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package.json package-lock.json
           if ! git diff --cached --quiet; then
-            git commit -m "Apply validated compatible dependency security updates"
+            git commit -m "Apply validated remaining dependency security updates"
             git push origin HEAD:security/dependency-remediation
           fi
