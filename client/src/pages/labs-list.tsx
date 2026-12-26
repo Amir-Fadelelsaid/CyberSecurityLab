@@ -178,7 +178,7 @@ export default function LabsList() {
                   </p>
 
                   <div className="relative z-10 flex items-center gap-4 px-6 mb-4 text-xs text-muted-foreground/70">
-                    {lab.estimatedTime && (
+                    {Boolean(lab.estimatedTime) && (
                       <span className="flex items-center gap-1" data-testid={`text-time-${lab.id}`}>
                         <Clock className="w-3 h-3" />
                         {String(lab.estimatedTime)}
