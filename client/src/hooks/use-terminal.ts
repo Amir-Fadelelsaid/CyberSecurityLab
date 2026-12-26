@@ -18,7 +18,7 @@ export function useTerminal() {
     },
     onSuccess: (data, variables) => {
       // If the command modified resources, refresh the resource view
-      if (data.newState || data.success) {
+      if (data.success) {
         // We invalidate the resources list for this lab to show real-time changes (e.g., turning green)
         // We assume the resource list query key pattern from use-labs.ts
         // api.resources.list.path is '/api/labs/:labId/resources'
